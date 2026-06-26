@@ -1,0 +1,409 @@
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:var(--font-sans);background:var(--surface-0);color:var(--text-primary)}
+.navbar{background:#1a3a2e;padding:0 1.5rem;display:flex;align-items:center;justify-content:space-between;height:52px}
+.logo{display:flex;align-items:center;gap:10px;color:#fff}
+.logo-icon{background:#c8a96e;border-radius:6px;width:32px;height:32px;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:13px;color:#1a3a2e}
+.logo-text{font-size:15px;font-weight:500;letter-spacing:.3px}
+.logo-sub{font-size:10px;color:#8ab89a;letter-spacing:1.5px;text-transform:uppercase}
+.nav-right{display:flex;gap:8px}
+.nav-btn{padding:6px 14px;border-radius:6px;border:1px solid rgba(255,255,255,.25);background:transparent;color:#fff;font-size:13px;cursor:pointer;font-family:var(--font-sans)}
+.nav-btn.primary{background:#c8a96e;border-color:#c8a96e;color:#1a3a2e;font-weight:500}
+.nav-btn:hover{opacity:.85}
+.main{padding:1.5rem}
+.page-header{display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:1.25rem}
+.section-label{font-size:11px;color:#b5763a;letter-spacing:1.5px;text-transform:uppercase;margin-bottom:.4rem}
+.page-title{font-size:26px;font-weight:500;color:#1a3a2e}
+.page-desc{font-size:14px;color:var(--text-secondary);margin-top:.2rem}
+.add-btn{background:#1a3a2e;color:#fff;border:none;padding:9px 18px;border-radius:8px;font-size:14px;font-weight:500;cursor:pointer;font-family:var(--font-sans);white-space:nowrap}
+.add-btn:hover{background:#2a5040}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:1.5rem}
+.stat-card{background:var(--surface-2);border:0.5px solid var(--border);border-radius:8px;padding:1rem 1.25rem}
+.stat-card.warn{border-left:3px solid #c8a96e}
+.stat-card.danger{border-left:3px solid #d85a30}
+.stat-label{font-size:11px;color:var(--text-muted);letter-spacing:1.2px;text-transform:uppercase;margin-bottom:.5rem}
+.stat-val{font-size:22px;font-weight:500}
+.stat-val.warn{color:#ba7517}
+.stat-val.danger{color:#d85a30}
+.search-box{background:var(--surface-2);border:0.5px solid var(--border);border-radius:10px;padding:1rem 1.25rem;margin-bottom:1.25rem}
+.search-title{font-size:16px;font-weight:500;margin-bottom:.85rem}
+.search-row{display:flex;gap:10px}
+.search-input{flex:1;padding:8px 12px;border:0.5px solid var(--border);border-radius:6px;font-size:13px;background:var(--surface-1);color:var(--text-primary);font-family:var(--font-sans)}
+.search-input:focus{outline:none;border-color:var(--border-accent)}
+.filter-select{padding:8px 10px;border:0.5px solid var(--border);border-radius:6px;font-size:13px;background:var(--surface-1);color:var(--text-primary);font-family:var(--font-sans);cursor:pointer;min-width:155px}
+.filter-select:focus{outline:none}
+.cards-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.card{background:var(--surface-2);border:0.5px solid var(--border);border-radius:10px;padding:1.1rem 1.2rem;position:relative}
+.card.tugagan{border-left:3px solid #d85a30}
+.card.kam{border-left:3px solid #c8a96e}
+.card.ogohlantirish{border-left:3px solid #ba7517}
+.badge{position:absolute;top:10px;right:10px;font-size:11px;font-weight:500;padding:3px 9px;border-radius:20px;letter-spacing:.5px}
+.badge.tugagan{background:#fcebeb;color:#a32d2d}
+.badge.kam{background:#faeeda;color:#854f0b}
+.badge.yaqin{background:#faeeda;color:#854f0b}
+.card-id{font-size:11px;color:var(--text-muted);margin-bottom:.3rem}
+.card-name{font-size:16px;font-weight:500;margin-bottom:.5rem;color:#1a3a2e}
+.card-tags{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:.75rem}
+.tag{font-size:11px;padding:2px 8px;border-radius:4px;background:var(--surface-1);border:0.5px solid var(--border);color:var(--text-secondary)}
+.card-meta{display:grid;grid-template-columns:1fr 1fr;gap:.35rem .5rem;font-size:12px;margin-bottom:.85rem}
+.meta-label{color:var(--text-muted);font-size:10px;letter-spacing:.8px;text-transform:uppercase;margin-bottom:1px}
+.meta-val{font-weight:500;font-size:13px}
+.meta-val.warn{color:#ba7517}
+.meta-val.danger{color:#d85a30}
+.meta-val.expire-warn{color:#ba7517}
+.card-actions{display:flex;gap:8px;margin-top:.5rem}
+.btn-edit{flex:1;padding:7px;border:0.5px solid var(--border);border-radius:6px;background:transparent;font-size:12px;cursor:pointer;font-family:var(--font-sans);color:var(--text-primary)}
+.btn-edit:hover{background:var(--surface-1)}
+.btn-del{flex:1;padding:7px;border:none;border-radius:6px;background:#d85a30;color:#fff;font-size:12px;cursor:pointer;font-family:var(--font-sans);font-weight:500}
+.btn-del:hover{background:#b84a22}
+.empty{text-align:center;padding:3rem;color:var(--text-muted);grid-column:1/-1;font-size:14px}
+.modal-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:100;align-items:center;justify-content:center}
+.modal-overlay.open{display:flex}
+.modal{background:var(--surface-2);border-radius:12px;padding:1.5rem;width:560px;max-width:95vw;max-height:90vh;overflow-y:auto;border:0.5px solid var(--border)}
+.modal-title{font-size:20px;font-weight:500;margin-bottom:.3rem;color:#1a3a2e}
+.modal-desc{font-size:13px;color:var(--text-secondary);margin-bottom:1.25rem}
+.form-group{margin-bottom:.85rem}
+.form-label{font-size:11px;color:var(--text-muted);letter-spacing:.8px;text-transform:uppercase;margin-bottom:.35rem;display:block}
+.req{color:#d85a30}
+.form-input,.form-select{width:100%;padding:9px 12px;border:0.5px solid var(--border);border-radius:6px;font-size:13px;background:var(--surface-1);color:var(--text-primary);font-family:var(--font-sans)}
+.form-input:focus,.form-select:focus{outline:none;border-color:var(--border-accent)}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:.75rem}
+.form-hint{font-size:11px;color:var(--text-muted);margin-top:.25rem}
+.form-actions{display:flex;gap:10px;margin-top:1rem}
+.btn-save{padding:9px 20px;background:#1a3a2e;color:#fff;border:none;border-radius:6px;font-size:14px;font-weight:500;cursor:pointer;font-family:var(--font-sans)}
+.btn-save:hover{background:#2a5040}
+.btn-cancel{padding:9px 20px;background:transparent;border:0.5px solid var(--border);border-radius:6px;font-size:14px;cursor:pointer;font-family:var(--font-sans);color:var(--text-primary)}
+.btn-cancel:hover{background:var(--surface-1)}
+.back-btn{padding:7px 14px;border:0.5px solid var(--border);border-radius:6px;font-size:13px;cursor:pointer;background:transparent;font-family:var(--font-sans);color:var(--text-primary);display:flex;align-items:center;gap:5px}
+.back-btn:hover{background:var(--surface-1)}
+.toast{position:fixed;bottom:1.5rem;right:1.5rem;background:#1a3a2e;color:#fff;padding:10px 18px;border-radius:8px;font-size:13px;z-index:200;transform:translateY(80px);opacity:0;transition:all .3s}
+.toast.show{transform:translateY(0);opacity:1}
+.confirm-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:150;align-items:center;justify-content:center}
+.confirm-overlay.open{display:flex}
+.confirm-box{background:var(--surface-2);border-radius:12px;padding:1.5rem;width:380px;border:0.5px solid var(--border)}
+.confirm-title{font-size:17px;font-weight:500;margin-bottom:.5rem;color:#d85a30}
+.confirm-text{font-size:13px;color:var(--text-secondary);margin-bottom:1.25rem;line-height:1.5}
+.confirm-actions{display:flex;gap:10px;justify-content:flex-end}
+</style>
+
+<h2 class="sr-only">Dorixona ombor boshqaruv tizimi — preparatlar ro'yxati, statistika va boshqaruv</h2>
+
+<div class="navbar">
+  <div class="logo">
+    <div class="logo-icon">Rx</div>
+    <div>
+      <div class="logo-text">Dorixona</div>
+      <div class="logo-sub">Ombor boshqaruv tizimi</div>
+    </div>
+  </div>
+  <div class="nav-right">
+    <button class="nav-btn" onclick="showView('list')">Ro'yxat</button>
+    <button class="nav-btn primary" onclick="showAdd()">Yangi preparat</button>
+  </div>
+</div>
+
+<div id="view-list" class="main">
+  <div class="page-header">
+    <div>
+      <div class="section-label">Ombor holati</div>
+      <div class="page-title">Preparatlar ro'yxati</div>
+      <div class="page-desc">Joriy zaxiradagi barcha dorilar, narxlari va yaroqlilik muddatlari.</div>
+    </div>
+    <button class="add-btn" onclick="showAdd()">+ Yangi preparat</button>
+  </div>
+
+  <div class="stats" id="stats-row"></div>
+
+  <div class="search-box">
+    <div class="search-title">Qidiruv va filtr</div>
+    <div class="search-row">
+      <input class="search-input" id="q-search" placeholder="Preparat nomi bo'yicha qidirish..." oninput="renderCards()">
+      <select class="filter-select" id="q-cat" onchange="renderCards()"><option value="">Barcha kategoriyalar</option></select>
+      <select class="filter-select" id="q-status" onchange="renderCards()">
+        <option value="">Barcha holatlar</option>
+        <option value="tugagan">Muddati o'tgan / tugagan</option>
+        <option value="kam">Diqqat talab qiladi</option>
+        <option value="yaxshi">Yaxshi holatda</option>
+      </select>
+    </div>
+  </div>
+
+  <div class="cards-grid" id="cards-grid"></div>
+</div>
+
+<div id="view-add" class="main" style="display:none">
+  <div class="page-header">
+    <div>
+      <div class="page-title" id="form-title">Preparat qo'shish</div>
+      <div class="page-desc">Ombordagi yangi dorini ro'yxatga kiriting. Majburiy maydonlar <span style="color:#d85a30">*</span> bilan belgilangan.</div>
+    </div>
+    <button class="back-btn" onclick="showView('list')">← Ro'yxatga qaytish</button>
+  </div>
+  <div style="background:var(--surface-2);border:0.5px solid var(--border);border-radius:10px;padding:1.5rem;max-width:700px">
+    <div class="search-title" style="margin-bottom:1rem">Preparat ma'lumotlari</div>
+    <div class="form-group">
+      <label class="form-label">Preparat nomi <span class="req">*</span></label>
+      <input class="form-input" id="f-name" placeholder="Masalan: Amoksisillin 500mg">
+    </div>
+    <div class="form-row">
+      <div class="form-group">
+        <label class="form-label">Kategoriya</label>
+        <select class="form-select" id="f-cat"></select>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Ta'minotchi</label>
+        <select class="form-select" id="f-sup"></select>
+      </div>
+    </div>
+    <div class="form-row">
+      <div class="form-group">
+        <label class="form-label">Narxi (so'm) <span class="req">*</span></label>
+        <input class="form-input" id="f-price" type="number" min="0" placeholder="0.00">
+      </div>
+      <div class="form-group">
+        <label class="form-label">Miqdori <span class="req">*</span></label>
+        <input class="form-input" id="f-qty" type="number" min="0" placeholder="0">
+      </div>
+    </div>
+    <div class="form-row">
+      <div class="form-group">
+        <label class="form-label">O'lchov birligi</label>
+        <input class="form-input" id="f-unit" placeholder="dona" value="dona">
+        <div class="form-hint">Masalan: quti, dona, flakon, blister.</div>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Yaroqlilik muddati</label>
+        <input class="form-input" id="f-exp" type="date">
+      </div>
+    </div>
+    <div class="form-actions">
+      <button class="btn-save" onclick="saveItem()">Qo'shish</button>
+      <button class="btn-cancel" onclick="showView('list')">Bekor qilish</button>
+    </div>
+  </div>
+</div>
+
+<div class="confirm-overlay" id="confirm-overlay">
+  <div class="confirm-box">
+    <div class="confirm-title"><i class="ti ti-alert-triangle" aria-hidden="true"></i> O'chirishni tasdiqlang</div>
+    <div class="confirm-text" id="confirm-text"></div>
+    <div class="confirm-actions">
+      <button class="btn-cancel" onclick="closeConfirm()">Bekor qilish</button>
+      <button class="btn-del" id="confirm-ok">O'chirish</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+const CATEGORIES = ['Analgetik','Antibiotik',"Me'da-ichak",'Sovuq va gripp','Vitaminlar'];
+const SUPPLIERS = ['FarmOpt Servis','SihatFarm','Dori Tarqatuv MChJ'];
+
+let editId = null;
+let deleteTarget = null;
+
+let items = [
+  {id:'RX-26-0008',name:'Azitromisin 250mg',cat:'Antibiotik',sup:'FarmOpt Servis',price:21000,qty:0,unit:'quti',exp:'2026-11-01',added:'2026-06-19'},
+  {id:'RX-26-0007',name:'Mezim Forte 10000',cat:"Me'da-ichak",sup:'SihatFarm',price:15500,qty:35,unit:'quti',exp:'2027-09-12',added:'2026-06-19'},
+  {id:'RX-26-0006',name:'Teraflu issiq ichimlik',cat:'Sovuq va gripp',sup:'SihatFarm',price:9800,qty:5,unit:'quti',exp:'2026-07-05',added:'2026-06-19'},
+  {id:'RX-26-0005',name:'Aspirin Cardio 100mg',cat:'Analgetik',sup:'FarmOpt Servis',price:5200,qty:60,unit:'quti',exp:'2027-03-20',added:'2026-06-19'},
+  {id:'RX-26-0004',name:'Ibuprofen 400mg',cat:'Analgetik',sup:'Dori Tarqatuv MChJ',price:4500,qty:8,unit:'quti',exp:'2026-08-10',added:'2026-06-19'},
+  {id:'RX-26-0003',name:'Paratsetamol 500mg',cat:'Analgetik',sup:'Dori Tarqatuv MChJ',price:3000,qty:200,unit:'quti',exp:'2027-01-15',added:'2026-06-19'},
+  {id:'RX-26-0002',name:'Vitamin C 500mg',cat:'Vitaminlar',sup:'SihatFarm',price:12000,qty:45,unit:'blister',exp:'2027-05-20',added:'2026-06-19'},
+  {id:'RX-26-0001',name:'Loratadin 10mg',cat:'Analgetik',sup:'FarmOpt Servis',price:8500,qty:30,unit:'quti',exp:'2027-04-10',added:'2026-06-19'},
+];
+
+function statusOf(item){
+  const now=new Date('2026-06-26');
+  const exp=new Date(item.exp);
+  const days=Math.floor((exp-now)/(1000*60*60*24));
+  if(item.qty===0||days<0) return 'tugagan';
+  if(item.qty<10||days<=30) return 'kam';
+  return 'yaxshi';
+}
+
+function badgeLabel(item){
+  const now=new Date('2026-06-26');
+  const exp=new Date(item.exp);
+  const days=Math.floor((exp-now)/(1000*60*60*24));
+  if(days<0) return {cls:'tugagan',txt:'⚠ TUGAGAN'};
+  if(item.qty===0) return {cls:'tugagan',txt:'⚠ TUGAGAN'};
+  if(days<=30) return {cls:'yaqin',txt:days+' KUN QOLDI'};
+  if(item.qty<10) return {cls:'kam',txt:'KAM QOLDI'};
+  return null;
+}
+
+function fmt(n){return n.toLocaleString('uz-UZ');}
+function fmtDate(d){if(!d)return'—';const[y,m,dd]=d.split('-');return dd+'.'+m+'.'+y;}
+
+function renderStats(){
+  const now=new Date('2026-06-26');
+  const total=items.length;
+  const val=items.reduce((s,i)=>s+i.price*i.qty,0);
+  const kam=items.filter(i=>statusOf(i)==='kam').length;
+  const tug=items.filter(i=>statusOf(i)==='tugagan').length;
+  document.getElementById('stats-row').innerHTML=`
+    <div class="stat-card"><div class="stat-label">Jami nomlanish</div><div class="stat-val">${total}</div></div>
+    <div class="stat-card"><div class="stat-label">Ombor qiymati</div><div class="stat-val">${fmt(val)} so'm</div></div>
+    <div class="stat-card warn"><div class="stat-label">Kam qolgan</div><div class="stat-val warn">${kam}</div></div>
+    <div class="stat-card danger"><div class="stat-label">Muddati yaqin/o'tgan</div><div class="stat-val danger">${tug}</div></div>
+  `;
+}
+
+function renderCatFilter(){
+  const sel=document.getElementById('q-cat');
+  const cur=sel.value;
+  sel.innerHTML='<option value="">Barcha kategoriyalar</option>';
+  [...new Set(items.map(i=>i.cat))].forEach(c=>{
+    sel.innerHTML+=`<option value="${c}"${c===cur?' selected':''}>${c}</option>`;
+  });
+}
+
+function renderCards(){
+  const q=(document.getElementById('q-search').value||'').toLowerCase();
+  const cat=document.getElementById('q-cat').value;
+  const stat=document.getElementById('q-status').value;
+  let list=items.filter(i=>{
+    if(q&&!i.name.toLowerCase().includes(q))return false;
+    if(cat&&i.cat!==cat)return false;
+    if(stat&&statusOf(i)!==stat)return false;
+    return true;
+  });
+  const grid=document.getElementById('cards-grid');
+  if(!list.length){grid.innerHTML='<div class="empty">Hech qanday preparat topilmadi</div>';return;}
+  grid.innerHTML=list.map(item=>{
+    const st=statusOf(item);
+    const bdg=badgeLabel(item);
+    const now=new Date('2026-06-26');
+    const exp=new Date(item.exp);
+    const days=Math.floor((exp-now)/(1000*60*60*24));
+    const expClass=days<0?'danger':days<=30?'expire-warn':'';
+    const qtyClass=item.qty===0?'danger':item.qty<10?'warn':'';
+    return `<div class="card ${st==='tugagan'?'tugagan':st==='kam'?'kam':''}">
+      ${bdg?`<span class="badge ${bdg.cls}">${bdg.txt}</span>`:''}
+      <div class="card-id">${item.id}</div>
+      <div class="card-name">${item.name}</div>
+      <div class="card-tags"><span class="tag">${item.cat}</span><span class="tag">${item.sup}</span></div>
+      <div class="card-meta">
+        <div><div class="meta-label">Narxi</div><div class="meta-val">${fmt(item.price)} so'm</div></div>
+        <div><div class="meta-label">Miqdori</div><div class="meta-val ${qtyClass}">${item.qty} ${item.unit}</div></div>
+        <div><div class="meta-label">Yaroqlilik</div><div class="meta-val ${expClass}">${fmtDate(item.exp)}</div></div>
+        <div><div class="meta-label">Qo'shilgan</div><div class="meta-val">${fmtDate(item.added)}</div></div>
+      </div>
+      <div class="card-actions">
+        <button class="btn-edit" onclick="showEdit('${item.id}')">Tahrirlash</button>
+        <button class="btn-del" onclick="askDelete('${item.id}')">O'chirish</button>
+      </div>
+    </div>`;
+  }).join('');
+}
+
+function showView(v){
+  document.getElementById('view-list').style.display=v==='list'?'block':'none';
+  document.getElementById('view-add').style.display=v==='add'?'block':'none';
+  if(v==='list'){renderStats();renderCatFilter();renderCards();}
+}
+
+function populateFormSelects(){
+  const fcat=document.getElementById('f-cat');
+  const fsup=document.getElementById('f-sup');
+  fcat.innerHTML='<option value="">— Tanlanmagan —</option>'+CATEGORIES.map(c=>`<option value="${c}">${c}</option>`).join('');
+  fsup.innerHTML='<option value="">— Tanlanmagan —</option>'+SUPPLIERS.map(s=>`<option value="${s}">${s}</option>`).join('');
+}
+
+function showAdd(){
+  editId=null;
+  document.getElementById('form-title').textContent="Preparat qo'shish";
+  document.getElementById('f-name').value='';
+  document.getElementById('f-price').value='';
+  document.getElementById('f-qty').value='';
+  document.getElementById('f-unit').value='dona';
+  document.getElementById('f-exp').value='';
+  populateFormSelects();
+  document.querySelector('.btn-save').textContent="Qo'shish";
+  showView('add');
+}
+
+function showEdit(id){
+  const item=items.find(i=>i.id===id);
+  if(!item)return;
+  editId=id;
+  document.getElementById('form-title').textContent='Preparatni tahrirlash';
+  populateFormSelects();
+  document.getElementById('f-name').value=item.name;
+  document.getElementById('f-cat').value=item.cat;
+  document.getElementById('f-sup').value=item.sup;
+  document.getElementById('f-price').value=item.price;
+  document.getElementById('f-qty').value=item.qty;
+  document.getElementById('f-unit').value=item.unit;
+  document.getElementById('f-exp').value=item.exp;
+  document.querySelector('.btn-save').textContent='Saqlash';
+  showView('add');
+}
+
+function saveItem(){
+  const name=document.getElementById('f-name').value.trim();
+  const price=parseFloat(document.getElementById('f-price').value)||0;
+  const qty=parseInt(document.getElementById('f-qty').value)||0;
+  if(!name){showToast('Preparat nomini kiriting!');return;}
+  if(!price){showToast('Narxni kiriting!');return;}
+  if(editId){
+    const item=items.find(i=>i.id===editId);
+    item.name=name;
+    item.cat=document.getElementById('f-cat').value;
+    item.sup=document.getElementById('f-sup').value;
+    item.price=price;
+    item.qty=qty;
+    item.unit=document.getElementById('f-unit').value||'dona';
+    item.exp=document.getElementById('f-exp').value;
+    showToast('Preparat yangilandi!');
+  } else {
+    const newId='RX-26-'+String(items.length+1).padStart(4,'0');
+    const now=new Date('2026-06-26');
+    const dd=String(now.getDate()).padStart(2,'0');
+    const mm=String(now.getMonth()+1).padStart(2,'0');
+    const yyyy=now.getFullYear();
+    items.unshift({
+      id:newId,name,
+      cat:document.getElementById('f-cat').value,
+      sup:document.getElementById('f-sup').value,
+      price,qty,
+      unit:document.getElementById('f-unit').value||'dona',
+      exp:document.getElementById('f-exp').value,
+      added:`${yyyy}-${mm}-${dd}`
+    });
+    showToast('Yangi preparat qo\'shildi!');
+  }
+  showView('list');
+}
+
+function askDelete(id){
+  const item=items.find(i=>i.id===id);
+  if(!item)return;
+  deleteTarget=id;
+  document.getElementById('confirm-text').textContent=`"${item.name}" preparatini o'chirishni tasdiqlaysizmi? Bu amalni bekor qilib bo'lmaydi.`;
+  document.getElementById('confirm-overlay').classList.add('open');
+  document.getElementById('confirm-ok').onclick=()=>{
+    items=items.filter(i=>i.id!==deleteTarget);
+    closeConfirm();
+    showToast('Preparat o\'chirildi');
+    renderStats();renderCatFilter();renderCards();
+  };
+}
+
+function closeConfirm(){
+  document.getElementById('confirm-overlay').classList.remove('open');
+  deleteTarget=null;
+}
+
+function showToast(msg){
+  const t=document.getElementById('toast');
+  t.textContent=msg;
+  t.classList.add('show');
+  setTimeout(()=>t.classList.remove('show'),2500);
+}
+
+showView('list');
+</script>

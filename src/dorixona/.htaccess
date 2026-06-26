@@ -1,0 +1,147 @@
+# Dorixona Boshqaruv Tizimi - .htaccess xavfsizlik sozlamalari
+
+# PHP xatolarni yashirish (production uchun)
+php_flag display_errors Off
+php_flag display_startup_errors Off
+php_value error_reporting 0
+
+# Maxfiy fayllarni himoyalash
+<Files "*.sql">
+    Require all denied
+</Files>
+
+<Files "*.log">
+    Require all denied
+</Files>
+
+<Files "config.php">
+    Require all denied
+</Files>
+
+<Files ".htaccess">
+    Require all denied
+</Files>
+
+# Konfiguratsiya fayllarini himoyalash
+<FilesMatch "^(config|db)\.php$">
+    Require all denied
+</FilesMatch>
+
+# Maxfiy papkalarni himoyalash
+<DirectoryMatch "\.(git|svn|hg)">
+    Require all denied
+</DirectoryMatch>
+
+# XSS himoyasi - X-Content-Type-Options header
+<IfModule mod_headers.c>
+    Header set X-Content-Type-Options "nosniff"
+    Header set X-Frame-Options "SAMEORIGIN"
+    Header set X-XSS-Protection "1; mode=block"
+    Header set Referrer-Policy "strict-origin-when-cross-origin"
+</IfModule>
+
+# Favicon va robotlar uchun to'g'ri MIME turlari
+<IfModule mod_mime.c>
+    AddType image/svg+xml .svg
+    AddType image/x-icon .ico
+</IfModule>
+
+# Statik fayllar uchun keshlash (1 oy)
+<IfModule mod_expires.c>
+    ExpiresActive On
+    ExpiresByType text/css "access plus 1 month"
+    ExpiresByType application/javascript "access plus 1 month"
+    ExpiresByType image/svg+xml "access plus 1 month"
+    ExpiresByType image/x-icon "access plus 1 year"
+</IfModule>
+
+# Gzip kompressiya
+<IfModule mod_deflate.c>
+    AddOutputFilterByType DEFLATE text/plain
+    AddOutputFilterByType DEFLATE text/html
+    AddOutputFilterByType DEFLATE text/xml
+    AddOutputFilterByType DEFLATE text/css
+    AddOutputFilterByType DEFLATE application/xml
+    AddOutputFilterByType DEFLATE application/xhtml+xml
+    AddOutputFilterByType DEFLATE application/rss+xml
+    AddOutputFilterByType DEFLATE application/javascript
+    AddOutputFilterByType DEFLATE application/x-javascript
+</IfModule>
+
+# URL qayta yo'naltirish - www yo'q qilish (ixtiyoriy)
+# RewriteEngine On
+# RewriteCond %{HTTP_HOST} ^www\.(.*)$ [NC]
+# RewriteRule ^(.*)$ http://%1/$1 [R=301,L]
+
+# HTTPS majburiy (SSL sertifikat bo'lganda faollashtiring)
+# RewriteEngine On
+# RewriteCond %{HTTPS} off
+# RewriteRule ^(.*)$ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+
+# PHP sessiya fayllarini himoyalash
+<FilesMatch "\.(sess|session)$">
+    Require all denied
+</FilesMatch>
+
+# Upload fayllarini himoyalash (agar bo'lsa)
+<Directory "uploads">
+    <FilesMatch "\.(php|php3|php4|php5|phtml|pl|py|jsp|asp|aspx|sh|cgi)$">
+        Require all denied
+    </FilesMatch>
+</Directory>
+
+# Directory listing'ni o'chirish
+Options -Indexes
+
+# Symlinklarni ruxsat berish (zarur bo'lsa)
+# Options +FollowSymLinks
+
+# Maxfiy ma'lumotlarni himoyalash
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    
+    # .git papkasini himoyalash
+    RewriteRule ^(.*/)?\.git+ - [F,L]
+    
+    # .env fayllarini himoyalash
+    RewriteRule \.env - [F,L]
+    
+    # Composer fayllarini himoyalash
+    RewriteRule ^composer\.(json|lock)$ - [F,L]
+    
+    # Node modullarini himoyalash
+    RewriteRule ^node_modules/ - [F,L]
+</IfModule>
+
+# Xavfsizlik - fayl yuklash chegaralari (PHP konfiguratsiyasida ham bo'lishi kerak)
+# php_value upload_max_filesize 10M
+# php_value post_max_size 10M
+# php_value max_execution_time 300
+# php_value max_input_time 300
+
+# CORS sozlamalari (agar kerak bo'lsa)
+# <IfModule mod_headers.c>
+#     Header set Access-Control-Allow-Origin "https://example.com"
+#     Header set Access-Control-Allow-Methods "GET, POST, OPTIONS"
+#     Header set Access-Control-Allow-Headers "Content-Type, Authorization"
+# </IfModule>
+
+# Rate limiting (mod_evasive yoki mod_ratelimit bo'lsa)
+# <IfModule mod_evasive.c>
+#     DOSHashTableSize 3097
+#     DOSPageCount 2
+#     DOSSiteCount 50
+#     DOSPageInterval 1
+#     DOSSiteInterval 1
+#     DOSBlockingPeriod 10
+# </IfModule>
+
+# Yordamchi xabarlar
+# Ushbu .htaccess fayli quyidagilarni himoya qiladi:
+# 1. Konfiguratsiya fayllariga (config.php, db.sql) to'g'ridan-to'g'ri kirishni bloklash
+# 2. XSS hujumlaridan himoya (X-XSS-Protection header)
+# 3. Clickjacking hujumlaridan himoya (X-Frame-Options)
+# 4. MIME turi sniffing hujumlaridan himoya (X-Content-Type-Options)
+# 5. Directory listing'ni o'chirish
+# 6. Git, node_modules va boshqa maxfiy fayllarni himoyalash
+# 7. Gzip kompressiya va keshlash
