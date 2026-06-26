@@ -21,12 +21,12 @@ CREATE TABLE IF NOT EXISTS medicines (
     quantity INT NOT NULL DEFAULT 0,
     unit VARCHAR(50) NOT NULL DEFAULT 'dona',
     expiry_date DATE NOT NULL,
+    description TEXT DEFAULT NULL,
     created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
     FOREIGN KEY (category_id) REFERENCES categories(id) ON DELETE SET NULL,
     FOREIGN KEY (supplier_id) REFERENCES suppliers(id) ON DELETE SET NULL
 ) ENGINE=InnoDB;
 
--- Начальные данные для тестов
 INSERT INTO categories (name) VALUES ('Antibiotik'), ('Me\'da-ichak'), ('Sovuq va gripp'), ('Analgetik'), ('Vitaminlar');
 INSERT INTO suppliers (name) VALUES ('FarmOpt Servis'), ('SihatFarm'), ('Dori Tarqatuv MChJ');
 

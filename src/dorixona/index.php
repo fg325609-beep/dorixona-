@@ -1,13 +1,11 @@
 <?php
-// Dorixona Boshqaruv Tizimi - Bosh sahifa
+
 require_once __DIR__ . '/includes/functions.php';
 
-// Qidiruv va filtr parametrlari
 $search = isset($_GET['search']) ? trim($_GET['search']) : '';
 $category_filter = isset($_GET['category']) ? (int)$_GET['category'] : 0;
 $status_filter = isset($_GET['status']) ? $_GET['status'] : '';
 
-// Asosiy so'rov
 $sql = "SELECT m.*, c.name as category_name, s.name as supplier_name 
         FROM medicines m 
         LEFT JOIN categories c ON m.category_id = c.id 
@@ -15,19 +13,16 @@ $sql = "SELECT m.*, c.name as category_name, s.name as supplier_name
         WHERE 1=1";
 $params = [];
 
-// Qidiruv
 if (!empty($search)) {
     $sql .= " AND (m.name LIKE :search OR m.description LIKE :search)";
     $params[':search'] = "%$search%";
 }
 
-// Kategoriya filtri
 if ($category_filter > 0) {
     $sql .= " AND m.category_id = :category";
     $params[':category'] = $category_filter;
 }
 
-// Holat filtri
 if ($status_filter === 'low_stock') {
     $sql .= " AND m.quantity < " . LOW_STOCK_THRESHOLD;
 } elseif ($status_filter === 'expiring') {
@@ -40,12 +35,10 @@ if ($status_filter === 'low_stock') {
 
 $sql .= " ORDER BY m.name ASC";
 
-// Sahifalash
 $page = isset($_GET['page']) ? (int)$_GET['page'] : 1;
 $per_page = 20;
-$pagination = paginate($sql, $page, $per_page);
+$pagination = paginate($sql, $page, $per_page, $params);
 
-// Ma'lumotlarni olish
 $pdo = getDB();
 $stmt = $pdo->prepare($pagination['query']);
 $stmt->execute($params);
@@ -54,7 +47,6 @@ $medicines = $stmt->fetchAll();
 $categories = getCategories();
 $statistics = getStatistics();
 
-// Hisoblash
 $total_types = $statistics['total_medicines'];
 $total_value = $statistics['total_value'];
 $low_stock_count = $statistics['low_stock'];
@@ -122,7 +114,6 @@ require_once __DIR__ . '/includes/header.php';
         <p class="no-data">Omborda hozircha hech qanday preparat mavjud emas.</p>
     <?php else: ?>
         <?php foreach ($medicines as $med): 
-            // Логика вычисления статусов для визуальных бейджей
             $alert_status = 'yaxshi';
             $alert_text = '';
             

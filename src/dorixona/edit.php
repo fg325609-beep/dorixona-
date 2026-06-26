@@ -1,8 +1,9 @@
 <?php
-// Dorixona Boshqaruv Tizimi - Tahrirlash sahifasi
+
 require_once __DIR__ . '/includes/functions.php';
 
-// ID tekshirish
+$csrf_token = generateCSRFToken();
+
 $id = isset($_GET['id']) ? (int)$_GET['id'] : 0;
 if ($id <= 0) {
     setMessage('Noto\'g\'ri ID', 'error');
@@ -10,7 +11,6 @@ if ($id <= 0) {
     exit;
 }
 
-// Preparatni olish
 $pdo = getDB();
 $stmt = $pdo->prepare("SELECT * FROM medicines WHERE id = :id");
 $stmt->execute([':id' => $id]);
@@ -25,7 +25,6 @@ if (!$medicine) {
 $categories = getCategories();
 $suppliers = getSuppliers();
 ?>
-
 <?php include __DIR__ . '/includes/header.php'; ?>
 
 <section class="form-section">

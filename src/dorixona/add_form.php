@@ -1,7 +1,8 @@
 <?php
-// Dorixona Boshqaruv Tizimi - Yangi preparat qo'shish sahifasi
+
 require_once __DIR__ . '/includes/functions.php';
 
+$csrf_token = generateCSRFToken();
 $categories = getCategories();
 $suppliers = getSuppliers();
 

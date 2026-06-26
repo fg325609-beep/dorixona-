@@ -1,21 +1,18 @@
 <?php
-// Dorixona Boshqaruv Tizimi - Tahrirlashni saqlash (process)
+
 require_once __DIR__ . '/includes/functions.php';
 
-// Faqat POST so'rovni qabul qilish
 if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
     header('Location: index.php');
     exit;
 }
 
-// CSRF tekshirish
 if (!verifyCSRFToken($_POST['csrf_token'] ?? '')) {
     setMessage('Xavfsizlik xatosi. Qaytadan urinib ko\'ring.', 'error');
     header('Location: index.php');
     exit;
 }
 
-// ID tekshirish
 $id = isset($_POST['id']) ? (int)$_POST['id'] : 0;
 if ($id <= 0) {
     setMessage('Noto\'g\'ri ID', 'error');
@@ -24,7 +21,6 @@ if ($id <= 0) {
 }
 
 try {
-    // Validatsiya
     validateRequired($_POST['name'] ?? '', 'Preparat nomi');
     validateRequired($_POST['price'] ?? '', 'Narxi');
     validateRequired($_POST['quantity'] ?? '', 'Miqdori');
@@ -34,7 +30,6 @@ try {
     validateNumber($_POST['quantity'] ?? '', 'Miqdori');
     validateDate($_POST['expiry_date'] ?? '', 'Yaroqlilik muddati');
     
-    // Ma'lumotlarni tayyorlash
     $name = trim($_POST['name']);
     $category_id = !empty($_POST['category_id']) ? (int)$_POST['category_id'] : null;
     $supplier_id = !empty($_POST['supplier_id']) ? (int)$_POST['supplier_id'] : null;
@@ -44,7 +39,6 @@ try {
     $expiry_date = $_POST['expiry_date'];
     $description = !empty($_POST['description']) ? trim($_POST['description']) : null;
     
-    // Bazaga yangilash
     $pdo = getDB();
     $stmt = $pdo->prepare("
         UPDATE medicines 
@@ -80,3 +74,4 @@ try {
     header('Location: edit.php?id=' . $id);
     exit;
 }
+?>
